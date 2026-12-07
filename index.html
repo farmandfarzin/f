@@ -1,0 +1,920 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142d4e">
+<title>آزمایشگاه نام‌گذاری ترکیبات یونی | شیمی دهم</title>
+<style>
+:root{
+ --navy:#142d4e;--blue:#2563eb;--cyan:#0e7490;
+ --bg:#f3f6fb;--card:#fff;--text:#1e293b;
+ --muted:#64748b;--green:#15803d;--red:#dc2626;
+ --gold:#d97706;--border:#e2e8f0;
+ --shadow:0 8px 28px rgba(15,35,65,.07);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Tahoma,"Segoe UI",sans-serif;
+ line-height:1.9;font-size:15px;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{
+ outline:3px solid #60a5fa;outline-offset:3px
+}
+.topbar{
+ background:linear-gradient(120deg,#102542,#174b70);
+ color:white;padding:19px max(5%,calc((100% - 1150px)/2));
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+ width:49px;height:49px;border-radius:15px;
+ display:grid;place-items:center;background:#ffffff20;
+ font-size:26px
+}
+.brand h1{font-size:19px;margin:0}
+.brand p{font-size:12px;margin:2px 0 0;color:#cbd5e1}
+.best{
+ background:#ffffff19;border:1px solid #ffffff30;
+ padding:8px 14px;border-radius:12px;font-size:13px
+}
+.nav{
+ display:flex;gap:7px;overflow-x:auto;padding:12px 5%;
+ background:white;border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:10
+}
+.nav button{
+ border:0;background:transparent;color:#64748b;
+ border-radius:10px;padding:9px 16px;white-space:nowrap;
+ font-size:13px;font-weight:bold
+}
+.nav button.active{background:#eaf1ff;color:#1d4ed8}
+.nav button:hover{background:#eff6ff}
+.container{max-width:1120px;margin:25px auto;padding:0 18px 50px}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.card{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:17px;padding:22px;box-shadow:var(--shadow);
+ margin-bottom:18px
+}
+.hero{
+ background:linear-gradient(125deg,#142d4e,#17618a);
+ color:white;padding:35px;border-radius:23px;
+ position:relative;overflow:hidden
+}
+.hero:after{
+ content:"⚛";position:absolute;left:25px;top:-35px;
+ font-size:190px;color:#ffffff0b;pointer-events:none
+}
+.hero h2{font-size:28px;margin:0 0 10px}
+.hero p{color:#dbeafe;max-width:650px;font-size:14px}
+.eyebrow{font-size:12px;color:#93c5fd;font-weight:bold}
+.btn{
+ border:0;border-radius:11px;padding:11px 18px;
+ background:var(--blue);color:white;font-weight:bold;
+ font-size:13px;transition:.2s
+}
+.btn:hover{filter:brightness(.91);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.secondary{background:#eaf1ff;color:#1d4ed8}
+.btn.light{background:white;color:var(--navy)}
+.btn.green{background:var(--green)}
+.btn.red{background:#fee2e2;color:#991b1b}
+.btn.outline{background:white;border:1px solid var(--border);color:var(--text)}
+.btn.small{padding:7px 12px;font-size:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.section-title{font-size:21px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{
+ border:1px solid var(--border);background:white;
+ padding:20px;border-radius:16px;cursor:pointer;transition:.2s
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature .emoji{font-size:27px}
+.feature h3{font-size:16px;margin:8px 0 4px}
+.feature p{font-size:12px;color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{
+ padding:15px;background:#f8fafc;border:1px solid var(--border);
+ border-radius:13px;text-align:center
+}
+.step b{display:block;color:var(--blue);font-size:13px}
+.step span{font-size:11px;color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{
+ background:#f8fafc;border-radius:13px;padding:15px;text-align:center
+}
+.stat strong{font-size:25px;color:var(--blue);display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.formula{
+ direction:ltr;display:inline-block;font-weight:bold;
+ font-family:"Segoe UI",Tahoma,sans-serif;
+ font-size:1.12em;color:#075985
+}
+.highlight{
+ background:#eff6ff;border-right:4px solid #3b82f6;
+ padding:14px;border-radius:10px;margin:13px 0
+}
+.warning{
+ background:#fff7ed;border-right:4px solid #f59e0b;
+ padding:13px;border-radius:10px;margin:13px 0
+}
+.success-box{
+ background:#f0fdf4;border:1px solid #bbf7d0;
+ border-radius:12px;padding:14px;margin-top:13px
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:470px}
+th,td{padding:12px;text-align:right;border-bottom:1px solid var(--border);font-size:13px}
+th{background:#f1f5f9;color:#334155}
+td.center,th.center{text-align:center}
+.pill{
+ display:inline-block;padding:3px 9px;border-radius:20px;
+ font-size:11px;background:#e0f2fe;color:#075985
+}
+.pill.cation{background:#dbeafe;color:#1d4ed8}
+.pill.anion{background:#fce7f3;color:#9d174d}
+.search{
+ width:100%;padding:12px;border:1px solid var(--border);
+ border-radius:11px;background:white;margin:10px 0 15px
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button.selected{background:var(--navy);color:white}
+.lesson h3{font-size:16px;color:#174b70;margin:18px 0 7px}
+.lesson p{font-size:14px;margin:7px 0}
+.example{
+ background:#f8fafc;border:1px solid var(--border);
+ padding:15px;border-radius:12px;margin:12px 0
+}
+.example strong{color:var(--blue)}
+.ion-box{
+ display:flex;gap:12px;align-items:center;
+ padding:12px;background:#f8fafc;border-radius:12px;margin:8px 0
+}
+.ion-symbol{font-size:19px;min-width:65px;text-align:center}
+.ion-symbol sup{font-size:11px}
+.input-answer{
+ width:100%;padding:13px;border:2px solid #cbd5e1;
+ border-radius:11px;font-size:17px;direction:auto;
+ margin:12px 0
+}
+.input-answer:focus{border-color:var(--blue);outline:none}
+.feedback{
+ padding:15px;border-radius:12px;margin-top:15px;
+ display:none;font-size:13px
+}
+.feedback.show{display:block}
+.feedback.correct{background:#f0fdf4;border:1px solid #86efac}
+.feedback.wrong{background:#fef2f2;border:1px solid #fecaca}
+.progress{
+ height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden
+}
+.progress>div{
+ height:100%;width:0;background:#2563eb;
+ transition:width .3s
+}
+.quiz-option{
+ display:flex;align-items:center;gap:12px;
+ width:100%;text-align:right;padding:13px 15px;
+ background:white;border:1px solid var(--border);
+ border-radius:12px;margin:9px 0;color:var(--text);
+ transition:.15s
+}
+.quiz-option:hover:not(:disabled){background:#eff6ff;border-color:#60a5fa}
+.quiz-option .letter{
+ width:30px;height:30px;flex-shrink:0;
+ display:grid;place-items:center;border-radius:8px;
+ background:#f1f5f9;font-weight:bold
+}
+.quiz-option.correct{background:#f0fdf4;border-color:#22c55e;color:#166534}
+.quiz-option.wrong{background:#fef2f2;border-color:#ef4444;color:#991b1b}
+.quiz-option:disabled{cursor:default}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.result{text-align:center;padding:30px 15px}
+.result .score{font-size:58px;font-weight:bold;color:var(--blue)}
+.review-item{padding:14px;border:1px solid var(--border);border-radius:12px;margin:10px 0}
+.review-item p{font-size:13px;margin:6px 0}
+.footer{text-align:center;color:#94a3b8;font-size:11px;padding:15px}
+.hidden{display:none!important}
+small{color:var(--muted)}
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:25px 20px}
+ .hero h2{font-size:23px}
+ .stat-grid{grid-template-columns:repeat(3,1fr)}
+ .card{padding:17px}
+ .topbar{padding:15px 18px}
+ .container{margin:17px auto;padding:0 12px 35px}
+}
+@media(max-width:380px){.stat-grid{grid-template-columns:1fr}.brand h1{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-icon">⚗</div>
+  <div>
+   <h1>آزمایشگاه ترکیبات یونی</h1>
+   <p>یادگیری تعاملی شیمی دهم دبیرستان</p>
+  </div>
+ </div>
+ <div class="best">🏆 بهترین نمره: <b id="bestScore">۰ از ۱۰</b></div>
+</header>
+
+<nav class="nav" aria-label="منوی اصلی">
+ <button class="active" data-page="home">⌂ خانه</button>
+ <button data-page="learn">📖 آموزش</button>
+ <button data-page="ions">⚛ جدول یون‌ها</button>
+ <button data-page="practice">✍ تمرین</button>
+ <button data-page="quiz">🏆 آزمون</button>
+</nav>
+
+<main class="container">
+
+<!-- صفحه اصلی -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="eyebrow">CHEMISTRY LAB • GRADE 10</div>
+  <h2>نام‌گذاری ترکیبات یونی را کشف کن!</h2>
+  <p>به آزمایشگاه شیمی خوش آمدی. در اینجا با شناخت یون‌ها، قواعد نام‌گذاری و روش ضربدری، فرمول ترکیبات یونی را یاد می‌گیری و با آزمون‌های تعاملی خودت را می‌سنجی.</p>
+  <div class="actions">
+   <button class="btn light" onclick="showPage('learn')">شروع آموزش ←</button>
+   <button class="btn secondary" onclick="showPage('practice')">شروع تمرین</button>
+   <button class="btn secondary" onclick="showPage('quiz')">آزمون نهایی</button>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:20px">
+  <h2 class="section-title">مسیر یادگیری تو</h2>
+  <p class="sub">چهار گام تا تسلط بر نام‌گذاری ترکیبات یونی</p>
+  <div class="steps">
+   <div class="step"><b>۰۱</b><span>شناخت یون‌ها</span></div>
+   <div class="step"><b>۰۲</b><span>قواعد نام‌گذاری</span></div>
+   <div class="step"><b>۰۳</b><span>تمرین فرمول‌نویسی</span></div>
+   <div class="step"><b>۰۴</b><span>آزمون و ارزیابی</span></div>
+  </div>
+ </div>
+
+ <div class="grid">
+  <div class="feature" onclick="showPage('learn')">
+   <div class="emoji">📚</div>
+   <h3>آموزش مفهومی</h3>
+   <p>یادگیری قدم‌به‌قدم همراه با مثال‌های حل‌شده</p>
+  </div>
+  <div class="feature" onclick="showPage('ions')">
+   <div class="emoji">⚛️</div>
+   <h3>جدول یون‌ها</h3>
+   <p>آشنایی با نماد، بار و نام یون‌های رایج</p>
+  </div>
+  <div class="feature" onclick="showPage('practice')">
+   <div class="emoji">🧪</div>
+   <h3>تمرین هوشمند</h3>
+   <p>حل سؤال و دریافت بازخورد آموزشی</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3 class="section-title">وضعیت یادگیری</h3>
+  <div class="stat-grid">
+   <div class="stat"><strong id="homeBest">۰</strong><span>بهترین نمره</span></div>
+   <div class="stat"><strong id="homeQuizzes">۰</strong><span>تعداد آزمون‌ها</span></div>
+   <div class="stat"><strong id="homePractice">۰</strong><span>تمرین‌های پاسخ‌داده‌شده</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- آموزش -->
+<section class="page" id="learn">
+ <div class="card lesson">
+  <h2 class="section-title">📖 آموزش نام‌گذاری ترکیبات یونی</h2>
+  <p class="sub">از مفاهیم پایه تا ساخت فرمول شیمیایی</p>
+
+  <h3>۱. یون چیست؟</h3>
+  <p>یون ذره‌ای است که در اثر از دست دادن یا گرفتن یک یا چند الکترون، دارای بار الکتریکی می‌شود.</p>
+
+  <div class="grid">
+   <div class="example">
+    <strong>کاتیون (یون مثبت)</strong>
+    <p>اتم یا گروه اتم‌هایی که الکترون از دست داده‌اند.</p>
+    <div class="formula">Na⁺ &nbsp; Mg²⁺ &nbsp; Al³⁺</div>
+   </div>
+   <div class="example">
+    <strong>آنیون (یون منفی)</strong>
+    <p>اتم یا گروه اتم‌هایی که الکترون گرفته‌اند.</p>
+    <div class="formula">Cl⁻ &nbsp; O²⁻ &nbsp; S²⁻</div>
+   </div>
+  </div>
+
+  <h3>۲. ترکیب یونی چیست؟</h3>
+  <p>ترکیبی است که از جاذبه الکتریکی میان یون‌های مثبت و منفی تشکیل می‌شود. در یک ترکیب یونی خنثی، مجموع بارهای مثبت و منفی باید برابر صفر باشد.</p>
+  <div class="highlight">
+   <b>قانون طلایی:</b> مجموع بار کاتیون‌ها و آنیون‌ها در فرمول یک ترکیب یونی خنثی برابر صفر است.
+  </div>
+
+  <h3>۳. قواعد نام‌گذاری ترکیبات یونی</h3>
+  <p>برای نام‌گذاری یک ترکیب یونی معمولی، ابتدا نام کاتیون و سپس نام آنیون را می‌نویسیم.</p>
+  <div class="example">
+   <strong>مثال اول</strong>
+   <div class="formula">NaCl</div>
+   <p>Na⁺ : سدیم</p>
+   <p>Cl⁻ : کلرید</p>
+   <strong>نام ترکیب: سدیم کلرید</strong>
+  </div>
+  <div class="example">
+   <strong>مثال دوم</strong>
+   <div class="formula">MgO</div>
+   <p>Mg²⁺ : منیزیم</p>
+   <p>O²⁻ : اکسید</p>
+   <strong>نام ترکیب: منیزیم اکسید</strong>
+  </div>
+  <div class="example">
+   <strong>مثال سوم</strong>
+   <div class="formula">CaCl₂</div>
+   <p>Ca²⁺ : کلسیم</p>
+   <p>Cl⁻ : کلرید</p>
+   <strong>نام ترکیب: کلسیم کلرید</strong>
+  </div>
+
+  <h3>۴. چگونه از نام ترکیب، فرمول بنویسیم؟</h3>
+  <p>برای نوشتن فرمول، ابتدا نماد کاتیون و آنیون را می‌نویسیم. سپس بار هر یون را مشخص می‌کنیم و با روش ضربدری، اندازه بارها را به زیروند یون مقابل منتقل می‌کنیم.</p>
+
+  <div class="example">
+   <strong>مثال: تشکیل آلومینیم اکسید</strong>
+   <p>مرحله اول: نوشتن یون‌ها</p>
+   <div class="formula">Al³⁺ &nbsp;&nbsp; O²⁻</div>
+   <p>مرحله دوم: انتقال اندازه بارها به‌صورت ضربدری</p>
+   <div class="formula">Al₂O₃</div>
+   <p>مرحله سوم: بررسی خنثی بودن ترکیب</p>
+   <div class="formula">(2 × +3) + (3 × -2) = 0</div>
+   <div class="success-box">✓ فرمول نهایی: <span class="formula">Al₂O₃</span></div>
+  </div>
+
+  <h3>۵. ساده‌کردن نسبت یون‌ها</h3>
+  <p>اگر بارهای دو یون برابر باشند، نسبت آن‌ها یک به یک می‌شود و زیروند ۱ نوشته نمی‌شود.</p>
+  <div class="example">
+   <div class="formula">Mg²⁺ &nbsp; O²⁻</div>
+   <p>ضربدری اولیه: Mg₂O₂</p>
+   <p>با تقسیم هر دو زیروند بر ۲:</p>
+   <strong>فرمول درست: <span class="formula">MgO</span></strong>
+  </div>
+  <div class="warning">
+   <b>یادت باشد:</b>
+   <ul>
+    <li>زیروند ۱ هرگز نوشته نمی‌شود.</li>
+    <li>زیروندها باید کوچک‌ترین نسبت عدد صحیح را نشان دهند.</li>
+    <li>علامت بار یون‌ها در فرمول نهایی ترکیب نوشته نمی‌شود.</li>
+   </ul>
+  </div>
+
+  <h3>۶. یون‌های چنداتمی و پرانتز</h3>
+  <p>برخی یون‌ها از چند اتم تشکیل شده‌اند و هنگام تشکیل ترکیب، اگر تعداد آن‌ها بیشتر از یک باشد، باید داخل پرانتز قرار گیرند.</p>
+  <div class="example">
+   <strong>مثال: کلسیم نیترات</strong>
+   <div class="formula">Ca²⁺ &nbsp; NO₃⁻</div>
+   <p>برای خنثی شدن بار کلسیم، دو یون نیترات لازم است.</p>
+   <strong>فرمول: <span class="formula">Ca(NO₃)₂</span></strong>
+  </div>
+  <div class="example">
+   <strong>مثال: آمونیوم سولفات</strong>
+   <div class="formula">NH₄⁺ &nbsp; SO₄²⁻</div>
+   <p>دو یون آمونیوم برای خنثی کردن بار یک یون سولفات لازم است.</p>
+   <strong>فرمول: <span class="formula">(NH₄)₂SO₄</span></strong>
+  </div>
+
+  <h3>۷. فلزهایی با بارهای متفاوت</h3>
+  <p>بعضی فلزها می‌توانند یون‌هایی با بارهای متفاوت تشکیل دهند. در نام‌گذاری این ترکیبات، عدد بار فلز با عدد رومی داخل پرانتز مشخص می‌شود.</p>
+  <div class="example">
+   <p><span class="formula">FeCl₂</span> : آهن(II) کلرید</p>
+   <p><span class="formula">FeCl₃</span> : آهن(III) کلرید</p>
+   <p><span class="formula">Cu₂O</span> : مس(I) اکسید</p>
+   <p><span class="formula">CuO</span> : مس(II) اکسید</p>
+  </div>
+  <div class="highlight">
+   توجه: عدد رومی نشان‌دهنده بار یون فلزی است، نه تعداد اتم‌های فلز.
+  </div>
+
+  <h3>۸. جمع‌بندی روش حل</h3>
+  <ol>
+   <li>کاتیون و آنیون را شناسایی کن.</li>
+   <li>بار هر یون را مشخص کن.</li>
+   <li>اندازه بارها را به‌صورت ضربدری منتقل کن.</li>
+   <li>در صورت امکان زیروندها را ساده کن.</li>
+   <li>زیروند ۱ را حذف کن.</li>
+   <li>مطمئن شو مجموع بارها صفر است.</li>
+  </ol>
+  <button class="btn" onclick="showPage('practice')">حالا تمرین کن ←</button>
+ </div>
+</section>
+
+<!-- جدول یون ها -->
+<section class="page" id="ions">
+ <div class="card">
+  <h2 class="section-title">⚛ جدول یون‌های رایج</h2>
+  <p class="sub">نام یا نماد یون موردنظر را جست‌وجو کن.</p>
+  <input id="ionSearch" class="search" placeholder="جست‌وجوی نام، نماد یا بار یون..." aria-label="جست‌وجوی یون">
+  <div class="filters">
+   <button class="btn small selected" data-filter="all">همه یون‌ها</button>
+   <button class="btn small secondary" data-filter="cation">کاتیون‌ها (+)</button>
+   <button class="btn small secondary" data-filter="anion">آنیون‌ها (-)</button>
+   <button class="btn small secondary" data-filter="mono">تک‌اتمی</button>
+   <button class="btn small secondary" data-filter="poly">چنداتمی</button>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>نام یون</th><th class="center">نماد</th><th class="center">بار</th><th>نوع یون</th></tr></thead>
+    <tbody id="ionTable"></tbody>
+   </table>
+  </div>
+  <p id="ionCount" class="sub" style="margin-top:12px"></p>
+ </div>
+</section>
+
+<!-- تمرین -->
+<section class="page" id="practice">
+ <div class="card">
+  <h2 class="section-title">✍ تمرین تعاملی</h2>
+  <p class="sub">پاسخ بده، بازخورد بگیر و روش حل را یاد بگیر.</p>
+  <div class="filters">
+   <button class="btn small selected" id="modeA" onclick="setMode('forward')">فرمول ← نام</button>
+   <button class="btn small secondary" id="modeB" onclick="setMode('reverse')">نام ← فرمول</button>
+  </div>
+  <div class="stat-grid" style="margin-bottom:20px">
+   <div class="stat"><strong id="pDone">۰</strong><span>پاسخ داده‌شده</span></div>
+   <div class="stat"><strong id="pCorrect">۰</strong><span>پاسخ صحیح</span></div>
+   <div class="stat"><strong id="pPercent">۰٪</strong><span>درصد موفقیت</span></div>
+  </div>
+  <div class="example" style="text-align:center;padding:25px">
+   <span class="pill" id="pMode">فرمول به نام</span>
+   <h3 id="practiceQuestion" style="font-size:25px;margin:15px 0">NaCl</h3>
+   <p id="practiceHint" class="sub">نام ترکیب را بنویس.</p>
+  </div>
+  <label for="practiceAnswer"><b>پاسخ تو:</b></label>
+  <input id="practiceAnswer" class="input-answer" autocomplete="off" placeholder="پاسخ را اینجا وارد کن..." aria-label="پاسخ تمرین">
+  <div class="actions">
+   <button class="btn" id="checkPractice" onclick="checkPractice()">بررسی پاسخ</button>
+   <button class="btn secondary" onclick="nextPractice()">سؤال بعدی ←</button>
+   <button class="btn outline" onclick="resetPractice()">شروع مجدد</button>
+  </div>
+  <div class="feedback" id="practiceFeedback" aria-live="polite"></div>
+ </div>
+ <div class="card">
+  <h3 class="section-title">💡 راهنمای حل</h3>
+  <p class="sub">برای حل سؤال‌ها، به این ترتیب فکر کن:</p>
+  <ol>
+   <li>یون مثبت و منفی را شناسایی کن.</li>
+   <li>بار هر یون را به یاد بیاور.</li>
+   <li>از روش ضربدری استفاده کن.</li>
+   <li>نسبت یون‌ها را ساده کن.</li>
+   <li>خنثی بودن بار کل را بررسی کن.</li>
+  </ol>
+ </div>
+</section>
+
+<!-- آزمون -->
+<section class="page" id="quiz">
+ <div class="card" id="quizIntro">
+  <h2 class="section-title">🏆 آزمون سنجش یادگیری</h2>
+  <p class="sub">دانسته‌هایت را در یک آزمون ۱۰ سؤالی محک بزن.</p>
+  <div class="stat-grid">
+   <div class="stat"><strong>۱۰</strong><span>تعداد سؤال</span></div>
+   <div class="stat"><strong>۳۲</strong><span>سؤال در بانک</span></div>
+   <div class="stat"><strong id="quizBest">۰</strong><span>بهترین نمره</span></div>
+  </div>
+  <div class="highlight">
+   <b>قوانین آزمون:</b>
+   <ul>
+    <li>هر آزمون شامل ۱۰ سؤال تصادفی است.</li>
+    <li>هر سؤال دقیقاً چهار گزینه دارد.</li>
+    <li>پس از انتخاب پاسخ، توضیح آموزشی نمایش داده می‌شود.</li>
+    <li>تا انتخاب پاسخ نمی‌توان به سؤال بعدی رفت.</li>
+    <li>در پایان، کارنامه و پاسخ‌های صحیح و غلط نمایش داده می‌شود.</li>
+   </ul>
+  </div>
+  <button class="btn green" onclick="startQuiz()">شروع آزمون 🚀</button>
+ </div>
+
+ <div class="card hidden" id="quizPanel">
+  <div class="quiz-top">
+   <b id="quizNumber">سؤال ۱ از ۱۰</b>
+   <b>امتیاز: <span id="quizScore">۰</span></b>
+  </div>
+  <div class="progress"><div id="quizProgress"></div></div>
+  <div class="example" style="margin-top:20px">
+   <span class="pill" id="quizCategory">نام‌گذاری</span>
+   <h3 id="quizQuestion" style="font-size:19px;margin:12px 0">سؤال</h3>
+  </div>
+  <div id="quizOptions"></div>
+  <div class="feedback" id="quizFeedback" aria-live="polite"></div>
+  <div class="actions">
+   <button class="btn" id="nextQuiz" disabled onclick="nextQuizQuestion()">سؤال بعدی ←</button>
+  </div>
+ </div>
+
+ <div class="card hidden" id="quizResult">
+  <div class="result">
+   <div style="font-size:44px">🏆</div>
+   <h2>کارنامه آزمون</h2>
+   <div class="score" id="finalScore">۰ از ۱۰</div>
+   <h3 id="finalMessage"></h3>
+   <p id="finalPercent"></p>
+  </div>
+  <div class="stat-grid">
+   <div class="stat"><strong id="resultCorrect">۰</strong><span>پاسخ صحیح</span></div>
+   <div class="stat"><strong id="resultWrong">۰</strong><span>پاسخ غلط</span></div>
+   <div class="stat"><strong id="resultPercent">۰٪</strong><span>درصد موفقیت</span></div>
+  </div>
+  <h3>مرور پاسخ‌ها</h3>
+  <div id="reviewList"></div>
+  <div class="actions">
+   <button class="btn green" onclick="startQuiz()">آزمون مجدد</button>
+   <button class="btn secondary" onclick="showPage('learn')">مرور آموزش</button>
+  </div>
+ </div>
+</section>
+
+<div class="footer">آزمایشگاه آموزشی شیمی دهم | یادگیری با تجربه، تمرین و ارزیابی</div>
+</main>
+
+<script>
+// ==========================================
+// ۱. ابزارهای عمومی
+// ==========================================
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n).toLocaleString('fa-IR');
+function formula(s){
+ return String(s).replace(/([0-9]+)/g,'<sub>$1</sub>');
+}
+function showPage(name){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(name).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===name);
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+ updateStats();
+}
+document.querySelectorAll('.nav button').forEach(b=>{
+ b.addEventListener('click',()=>showPage(b.dataset.page));
+});
+
+// ==========================================
+// ۲. بانک یون‌ها
+// ==========================================
+const ions=[
+ {name:'هیدروژن',symbol:'H⁺',charge:'+۱',type:'cation',kind:'mono'},
+ {name:'لیتیم',symbol:'Li⁺',charge:'+۱',type:'cation',kind:'mono'},
+ {name:'سدیم',symbol:'Na⁺',charge:'+۱',type:'cation',kind:'mono'},
+ {name:'پتاسیم',symbol:'K⁺',charge:'+۱',type:'cation',kind:'mono'},
+ {name:'نقره',symbol:'Ag⁺',charge:'+۱',type:'cation',kind:'mono'},
+ {name:'آمونیوم',symbol:'NH4⁺',charge:'+۱',type:'cation',kind:'poly'},
+ {name:'منیزیم',symbol:'Mg²⁺',charge:'+۲',type:'cation',kind:'mono'},
+ {name:'کلسیم',symbol:'Ca²⁺',charge:'+۲',type:'cation',kind:'mono'},
+ {name:'باریم',symbol:'Ba²⁺',charge:'+۲',type:'cation',kind:'mono'},
+ {name:'روی',symbol:'Zn²⁺',charge:'+۲',type:'cation',kind:'mono'},
+ {name:'آهن(II)',symbol:'Fe²⁺',charge:'+۲',type:'cation',kind:'mono'},
+ {name:'مس(II)',symbol:'Cu²⁺',charge:'+۲',type:'cation',kind:'mono'},
+ {name:'آلومینیم',symbol:'Al³⁺',charge:'+۳',type:'cation',kind:'mono'},
+ {name:'آهن(III)',symbol:'Fe³⁺',charge:'+۳',type:'cation',kind:'mono'},
+ {name:'مس(I)',symbol:'Cu⁺',charge:'+۱',type:'cation',kind:'mono'},
+ {name:'اکسید',symbol:'O²⁻',charge:'−۲',type:'anion',kind:'mono'},
+ {name:'سولفید',symbol:'S²⁻',charge:'−۲',type:'anion',kind:'mono'},
+ {name:'کلرید',symbol:'Cl⁻',charge:'−۱',type:'anion',kind:'mono'},
+ {name:'فلوئورید',symbol:'F⁻',charge:'−۱',type:'anion',kind:'mono'},
+ {name:'برمید',symbol:'Br⁻',charge:'−۱',type:'anion',kind:'mono'},
+ {name:'یدید',symbol:'I⁻',charge:'−۱',type:'anion',kind:'mono'},
+ {name:'نیترید',symbol:'N³⁻',charge:'−۳',type:'anion',kind:'mono'},
+ {name:'فسفید',symbol:'P³⁻',charge:'−۳',type:'anion',kind:'mono'},
+ {name:'هیدروکسید',symbol:'OH⁻',charge:'−۱',type:'anion',kind:'poly'},
+ {name:'نیترات',symbol:'NO3⁻',charge:'−۱',type:'anion',kind:'poly'},
+ {name:'کربنات',symbol:'CO3²⁻',charge:'−۲',type:'anion',kind:'poly'},
+ {name:'سولفات',symbol:'SO4²⁻',charge:'−۲',type:'anion',kind:'poly'},
+ {name:'فسفات',symbol:'PO4³⁻',charge:'−۳',type:'anion',kind:'poly'},
+ {name:'هیدروژن‌کربنات',symbol:'HCO3⁻',charge:'−۱',type:'anion',kind:'poly'},
+ {name:'پرمنگنات',symbol:'MnO4⁻',charge:'−۱',type:'anion',kind:'poly'},
+ {name:'استات',symbol:'CH3COO⁻',charge:'−۱',type:'anion',kind:'poly'}
+];
+
+let ionFilter='all';
+function renderIons(){
+ const q=$('ionSearch').value.trim().toLowerCase();
+ const data=ions.filter(x=>{
+  const text=(x.name+' '+x.symbol+' '+x.charge).toLowerCase();
+  return text.includes(q)&&
+   (ionFilter==='all'||x.type===ionFilter||x.kind===ionFilter);
+ });
+ $('ionTable').innerHTML=data.map(x=>`
+ <tr>
+  <td>${x.name}</td>
+  <td class="center"><span class="formula">${x.symbol}</span></td>
+  <td class="center">${x.charge}</td>
+  <td><span class="pill ${x.type}">${x.type==='cation'?'کاتیون':'آنیون'} / ${x.kind==='mono'?'تک‌اتمی':'چنداتمی'}</span></td>
+ </tr>`).join('');
+ $('ionCount').textContent=`${fa(data.length)} یون نمایش داده شده است.`;
+}
+$('ionSearch').addEventListener('input',renderIons);
+document.querySelectorAll('[data-filter]').forEach(b=>{
+ b.addEventListener('click',()=>{
+  ionFilter=b.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(x=>{
+   x.classList.remove('selected');x.classList.add('secondary');
+  });
+  b.classList.add('selected');b.classList.remove('secondary');
+  renderIons();
+ });
+});
+renderIons();
+
+// ==========================================
+// ۳. داده‌های تمرین
+// ==========================================
+// هر مورد شامل فرمول، نام، راهنمای حل و توضیح است.
+const exercises=[
+ ['NaCl','سدیم کلرید','Na⁺ و Cl⁻ به نسبت یک به یک ترکیب می‌شوند.'],
+ ['MgO','منیزیم اکسید','بارهای دو یون برابر و مخالف‌اند؛ نسبت یک به یک است.'],
+ ['CaCl2','کلسیم کلرید','برای خنثی کردن بار +۲ کلسیم، دو کلرید لازم است.'],
+ ['Al2O3','آلومینیم اکسید','دو آلومینیم با بار +۳ و سه اکسید با بار -۲ ترکیب می‌شوند.'],
+ ['K2S','پتاسیم سولفید','دو یون پتاسیم بار -۲ سولفید را خنثی می‌کنند.'],
+ ['CaO','کلسیم اکسید','بار +۲ و -۲ ساده می‌شوند و نسبت یک به یک است.'],
+ ['AlCl3','آلومینیم کلرید','یک آلومینیم و سه کلرید بار کل صفر دارند.'],
+ ['FeCl2','آهن(II) کلرید','آهن دارای بار +۲ است و دو یون کلرید نیاز دارد.'],
+ ['FeCl3','آهن(III) کلرید','آهن دارای بار +۳ است و سه یون کلرید نیاز دارد.'],
+ ['CuO','مس(II) اکسید','بار مس +۲ و بار اکسید -۲ است.'],
+ ['Cu2O','مس(I) اکسید','دو یون مس +۱ بار یک اکسید -۲ را خنثی می‌کنند.'],
+ ['Na2CO3','سدیم کربنات','دو سدیم +۱ بار کربنات -۲ را خنثی می‌کنند.'],
+ ['Ca(NO3)2','کلسیم نیترات','دو یون نیترات برای خنثی کردن کلسیم لازم است.'],
+ ['NaOH','سدیم هیدروکسید','سدیم +۱ و هیدروکسید -۱ هستند.'],
+ ['(NH4)2SO4','آمونیوم سولفات','دو آمونیوم +۱ بار سولفات -۲ را خنثی می‌کنند.'],
+ ['Al2(SO4)3','آلومینیم سولفات','دو آلومینیم +۳ و سه سولفات -۲ لازم است.'],
+ ['Mg3(PO4)2','منیزیم فسفات','سه منیزیم +۲ و دو فسفات -۳ لازم است.'],
+ ['KNO3','پتاسیم نیترات','پتاسیم +۱ و نیترات -۱ هستند.'],
+ ['ZnCl2','روی کلرید','روی +۲ و دو کلرید -۱ هستند.'],
+ ['BaSO4','باریم سولفات','باریم +۲ و سولفات -۲ هستند.']
+].map(([formula,name,explain])=>({formula,name,explain}));
+
+let pMode='forward',pIndex=0,pDone=0,pCorrect=0,pAnswered=false,pOrder=[];
+
+function setMode(mode){
+ pMode=mode;
+ $('modeA').className=mode==='forward'?'btn small':'btn small secondary';
+ $('modeB').className=mode==='reverse'?'btn small':'btn small secondary';
+ $('pMode').textContent=mode==='forward'?'فرمول به نام':'نام به فرمول';
+ resetPractice();
+}
+function resetPractice(){
+ pOrder=Array.from({length:exercises.length},(_,i)=>i);
+ shuffle(pOrder);
+ pIndex=0;pDone=0;pCorrect=0;pAnswered=false;
+ $('pDone').textContent='۰';
+ $('pCorrect').textContent='۰';
+ $('pPercent').textContent='۰٪';
+ nextPractice(true);
+ updateStats();
+}
+function nextPractice(first=false){
+ if(!first){
+  pIndex++;
+  if(pIndex>=pOrder.length){shuffle(pOrder);pIndex=0;}
+ }
+ pAnswered=false;
+ const x=exercises[pOrder[pIndex]];
+ $('practiceQuestion').innerHTML=pMode==='forward'?formula(x.formula):x.name;
+ $('practiceHint').textContent=pMode==='forward'?'نام این ترکیب یونی را بنویس.':'فرمول شیمیایی این ترکیب را بنویس.';
+ $('practiceAnswer').value='';
+ $('practiceAnswer').disabled=false;
+ $('checkPractice').disabled=false;
+ $('practiceFeedback').className='feedback';
+ $('practiceAnswer').focus();
+}
+function normalize(s){
+ return String(s||'').trim().toLowerCase()
+ .replace(/[‌\s]/g,'')
+ .replace(/[₀-₉]/g,c=>'0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)])
+ .replace(/ي/g,'ی').replace(/ك/g,'ک')
+ .replace(/[()]/g,'')
+ .replace(/[،,؛;]/g,'');
+}
+function checkPractice(){
+ if(pAnswered)return;
+ const x=exercises[pOrder[pIndex]];
+ const expected=pMode==='forward'?x.name:x.formula;
+ const user=$('practiceAnswer').value;
+ if(!user.trim()){alert('لطفاً ابتدا پاسخ خود را وارد کن.');return;}
+ const correct=normalize(user)===normalize(expected);
+ pAnswered=true;pDone++;
+ if(correct)pCorrect++;
+ $('pDone').textContent=fa(pDone);
+ $('pCorrect').textContent=fa(pCorrect);
+ $('pPercent').textContent=fa(Math.round(pCorrect/pDone*100))+'٪';
+ $('practiceAnswer').disabled=true;
+ $('checkPractice').disabled=true;
+ const fb=$('practiceFeedback');
+ fb.className='feedback show '+(correct?'correct':'wrong');
+ fb.innerHTML=`
+  <b>${correct?'✓ آفرین! پاسخ درست است.':'✗ پاسخ درست نیست.'}</b>
+  <p>پاسخ صحیح: <strong>${pMode==='forward'?x.name:formula(x.formula)}</strong></p>
+  <p>توضیح: ${x.explain}</p>
+  <p>کنترل بار: ${x.formula} یک ترکیب خنثی است.</p>`;
+ updateStats();
+}
+$('practiceAnswer').addEventListener('keydown',e=>{
+ if(e.key==='Enter')checkPractice();
+});
+resetPractice();
+
+// ==========================================
+// ۴. بانک آزمون چهارگزینه‌ای
+// ==========================================
+const questions=[
+ {c:'نام‌گذاری',q:'نام ترکیب NaCl چیست؟',o:['سدیم اکسید','سدیم کلرید','سدیم سولفید','سدیم نیترات'],a:1,e:'Na⁺ کاتیون سدیم و Cl⁻ آنیون کلرید است؛ نام ترکیب سدیم کلرید است.'},
+ {c:'فرمول‌نویسی',q:'فرمول کلسیم کلرید کدام است؟',o:['CaCl','CaCl₂','Ca₂Cl','Ca₂Cl₂'],a:1,e:'کلسیم +۲ و کلرید -۱ دارد؛ بنابراین دو کلرید لازم است.'},
+ {c:'فرمول‌نویسی',q:'فرمول آلومینیم اکسید کدام است؟',o:['AlO','AlO₂','Al₂O₃','Al₃O₂'],a:2,e:'دو Al³⁺ و سه O²⁻ بار کل صفر ایجاد می‌کنند.'},
+ {c:'شناخت یون',q:'بار یون اکسید چیست؟',o:['۱+','۲+','۱-','۲-'],a:3,e:'یون اکسید با گرفتن دو الکترون، بار ۲- پیدا می‌کند.'},
+ {c:'نام‌گذاری',q:'نام ترکیب MgO چیست؟',o:['منیزیم اکسید','منیزیم کلرید','منیزیم سولفید','منیزیم نیترات'],a:0,e:'Mg²⁺ منیزیم و O²⁻ اکسید است.'},
+ {c:'فرمول‌نویسی',q:'فرمول پتاسیم سولفید چیست؟',o:['KS','K₂S','KS₂','K₂S₂'],a:1,e:'دو K⁺ برای خنثی کردن S²⁻ لازم است.'},
+ {c:'شناخت یون',q:'کدام گزینه یک کاتیون است؟',o:['Cl⁻','O²⁻','Mg²⁺','S²⁻'],a:2,e:'کاتیون بار مثبت دارد؛ Mg²⁺ نمونه آن است.'},
+ {c:'فرمول‌نویسی',q:'فرمول منیزیم کلرید کدام است؟',o:['MgCl','MgCl₂','Mg₂Cl','Mg₂Cl₃'],a:1,e:'منیزیم +۲ و کلرید -۱ است.'},
+ {c:'نام‌گذاری',q:'نام FeCl₂ چیست؟',o:['آهن(III) کلرید','آهن(II) کلرید','آهن اکسید','آهن سولفید'],a:1,e:'دو کلرید مجموع بار -۲ دارند؛ پس آهن باید +۲ باشد.'},
+ {c:'نام‌گذاری',q:'نام FeCl₃ چیست؟',o:['آهن(I) کلرید','آهن(II) کلرید','آهن(III) کلرید','آهن اکسید'],a:2,e:'سه کلرید بار -۳ دارند؛ پس بار آهن +۳ است.'},
+ {c:'شناخت یون',q:'بار یون آلومینیم معمولاً چقدر است؟',o:['۱+','۲+','۳+','۳-'],a:2,e:'آلومینیم با از دست دادن سه الکترون، Al³⁺ تشکیل می‌دهد.'},
+ {c:'فرمول‌نویسی',q:'فرمول سدیم اکسید کدام است؟',o:['NaO','Na₂O','NaO₂','Na₂O₂'],a:1,e:'دو سدیم +۱ بار یک اکسید -۲ را خنثی می‌کنند.'},
+ {c:'فرمول‌نویسی',q:'فرمول آلومینیم کلرید کدام است؟',o:['AlCl','AlCl₂','Al₂Cl₃','AlCl₃'],a:3,e:'Al³⁺ با سه Cl⁻ ترکیب می‌شود.'},
+ {c:'نام‌گذاری',q:'نام CaO چیست؟',o:['کلسیم اکسید','کلسیم کلرید','کلسیم سولفید','کلسیم نیترات'],a:0,e:'کاتیون کلسیم و آنیون اکسید تشکیل‌دهنده ترکیب هستند.'},
+ {c:'فرمول‌نویسی',q:'فرمول روی کلرید کدام است؟',o:['ZnCl','ZnCl₂','Zn₂Cl','Zn₂Cl₃'],a:1,e:'Zn²⁺ برای خنثی شدن به دو Cl⁻ نیاز دارد.'},
+ {c:'نام‌گذاری',q:'نام CuO کدام است؟',o:['مس(I) اکسید','مس(II) اکسید','مس(III) اکسید','مس کلرید'],a:1,e:'اکسید بار -۲ دارد؛ بنابراین مس دارای بار +۲ است.'},
+ {c:'فرمول‌نویسی',q:'فرمول مس(I) اکسید چیست؟',o:['CuO','CuO₂','Cu₂O','Cu₂O₃'],a:2,e:'دو یون Cu⁺ بار یک یون O²⁻ را خنثی می‌کنند.'},
+ {c:'شناخت یون',q:'بار یون سولفات SO₄ چیست؟',o:['۱-','۲-','۱+','۳-'],a:1,e:'یون سولفات دارای بار ۲- است.'},
+ {c:'فرمول‌نویسی',q:'فرمول سدیم کربنات چیست؟',o:['NaCO₃','Na₂CO₃','NaCO₂','Na₃CO₃'],a:1,e:'کربنات ۲- و سدیم ۱+ است؛ دو سدیم لازم است.'},
+ {c:'فرمول‌نویسی',q:'فرمول کلسیم نیترات چیست؟',o:['CaNO₃','Ca(NO₃)₂','Ca₂NO₃','Ca₂(NO₃)₃'],a:1,e:'دو نیترات یک‌بار منفی، بار کلسیم +۲ را خنثی می‌کنند.'},
+ {c:'نام‌گذاری',q:'نام NaOH چیست؟',o:['سدیم اکسید','سدیم سولفات','سدیم هیدروکسید','سدیم کلرید'],a:2,e:'OH⁻ یون هیدروکسید است.'},
+ {c:'فرمول‌نویسی',q:'فرمول آمونیوم سولفات کدام است؟',o:['NH₄SO₄','(NH₄)₂SO₄','NH₄(SO₄)₂','(NH₄)₃SO₄'],a:1,e:'دو NH₄⁺ بار SO₄²⁻ را خنثی می‌کنند.'},
+ {c:'فرمول‌نویسی',q:'فرمول آلومینیم سولفات چیست؟',o:['AlSO₄','Al₂SO₄','Al₂(SO₄)₃','Al(SO₄)₂'],a:2,e:'دو Al³⁺ و سه SO₄²⁻ لازم است.'},
+ {c:'نام‌گذاری',q:'نام KNO₃ چیست؟',o:['پتاسیم نیترات','پتاسیم نیترید','پتاسیم سولفات','پتاسیم اکسید'],a:0,e:'NO₃⁻ یون نیترات است.'},
+ {c:'شناخت یون',q:'کدام یک یون چنداتمی است؟',o:['Na⁺','Cl⁻','SO₄²⁻','Mg²⁺'],a:2,e:'سولفات از چند اتم تشکیل شده و یک یون چنداتمی است.'},
+ {c:'مفهوم',q:'در یک ترکیب یونی خنثی، مجموع بارها چقدر است؟',o:['۱+','۱-','۲+','صفر'],a:3,e:'مجموع بار مثبت و منفی باید صفر باشد.'},
+ {c:'مفهوم',q:'در روش ضربدری چه چیزی به زیروند تبدیل می‌شود؟',o:['علامت بار','اندازه عدد بار یون مقابل','نام یون','عدد اتمی'],a:1,e:'اندازه بار هر یون به‌صورت ضربدری به زیروند یون مقابل منتقل می‌شود.'},
+ {c:'مفهوم',q:'در فرمول نهایی ترکیب یونی، زیروند ۱ چگونه نوشته می‌شود؟',o:['به شکل ۱','به شکل صفر','اصلاً نوشته نمی‌شود','با پرانتز نوشته می‌شود'],a:2,e:'عدد یک در زیروند فرمول شیمیایی نوشته نمی‌شود.'},
+ {c:'مفهوم',q:'فرمول MgO از ساده‌کردن کدام نسبت به دست می‌آید؟',o:['Mg₂O₂','MgO₂','Mg₂O','Mg₃O₂'],a:0,e:'بارهای +۲ و -۲ ابتدا نسبت ۲ به ۲ می‌دهند که به ۱ به ۱ ساده می‌شود.'},
+ {c:'شناخت یون',q:'یون نیترات کدام است؟',o:['NO₂⁻','NO₃⁻','SO₄²⁻','CO₃²⁻'],a:1,e:'فرمول یون نیترات NO₃⁻ است.'},
+ {c:'فرمول‌نویسی',q:'فرمول منیزیم فسفات کدام است؟',o:['MgPO₄','Mg₂(PO₄)₃','Mg₃(PO₄)₂','Mg(PO₄)₂'],a:2,e:'سه Mg²⁺ و دو PO₄³⁻ بار کل صفر ایجاد می‌کنند.'},
+ {c:'نام‌گذاری',q:'نام BaSO₄ چیست؟',o:['باریم سولفید','باریم سولفات','باریم سولفیت','باریم اکسید'],a:1,e:'SO₄²⁻ یون سولفات است و Ba²⁺ یون باریم.'},
+ {c:'مفهوم',q:'چرا در فرمول Ca(NO₃)₂ از پرانتز استفاده می‌شود؟',o:['برای نشان دادن بار مثبت','چون دو گروه نیترات وجود دارد','برای نشان دادن یک اتم کلسیم','چون ترکیب مولکولی است'],a:1,e:'چون گروه چنداتمی نیترات دو بار تکرار شده، پرانتز به کار می‌رود.'}
+];
+
+let quizItems=[],quizIndex=0,quizCorrect=0,quizAnswers=[];
+
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+function startQuiz(){
+ quizItems=shuffle([...questions]).slice(0,10).map(q=>{
+  const opts=shuffle(q.o.map((t,i)=>({text:t,correct:i===q.a})));
+  return {...q,options:opts};
+ });
+ quizIndex=0;quizCorrect=0;quizAnswers=[];
+ $('quizIntro').classList.add('hidden');
+ $('quizResult').classList.add('hidden');
+ $('quizPanel').classList.remove('hidden');
+ renderQuiz();
+}
+function renderQuiz(){
+ const q=quizItems[quizIndex];
+ $('quizNumber').textContent=`سؤال ${fa(quizIndex+1)} از ۱۰`;
+ $('quizScore').textContent=fa(quizCorrect);
+ $('quizProgress').style.width=((quizIndex)/10*100)+'%';
+ $('quizCategory').textContent=q.c;
+ $('quizQuestion').textContent=q.q;
+ $('quizFeedback').className='feedback';
+ $('quizFeedback').innerHTML='';
+ $('nextQuiz').disabled=true;
+ $('nextQuiz').textContent=quizIndex===9?'مشاهده کارنامه':'سؤال بعدی ←';
+ const letters=['الف','ب','ج','د'];
+ $('quizOptions').innerHTML=q.options.map((o,i)=>`
+  <button class="quiz-option" data-index="${i}">
+   <span class="letter">${letters[i]}</span><span>${o.text}</span>
+  </button>`).join('');
+ document.querySelectorAll('.quiz-option').forEach(b=>{
+  b.addEventListener('click',()=>answerQuiz(Number(b.dataset.index)));
+ });
+}
+function answerQuiz(index){
+ if(quizAnswers[quizIndex])return;
+ const q=quizItems[quizIndex];
+ const selected=q.options[index];
+ const correct=q.options.findIndex(x=>x.correct);
+ const isCorrect=selected.correct;
+ if(isCorrect)quizCorrect++;
+ quizAnswers[quizIndex]={
+  selected:index,correct:correct,isCorrect
+ };
+ document.querySelectorAll('.quiz-option').forEach((b,i)=>{
+  b.disabled=true;
+  if(i===correct)b.classList.add('correct');
+  if(i===index&&!isCorrect)b.classList.add('wrong');
+ });
+ const fb=$('quizFeedback');
+ fb.className='feedback show '+(isCorrect?'correct':'wrong');
+ fb.innerHTML=`
+  <b>${isCorrect?'✓ پاسخ صحیح است!':'✗ پاسخ نادرست است.'}</b>
+  <p>پاسخ صحیح: <strong>${q.options[correct].text}</strong></p>
+  <p>${q.e}</p>`;
+ $('quizScore').textContent=fa(quizCorrect);
+ $('quizProgress').style.width=((quizIndex+1)/10*100)+'%';
+ $('nextQuiz').disabled=false;
+}
+function nextQuizQuestion(){
+ if(!quizAnswers[quizIndex])return;
+ if(quizIndex<9){
+  quizIndex++;renderQuiz();
+ }else finishQuiz();
+}
+function finishQuiz(){
+ $('quizPanel').classList.add('hidden');
+ $('quizResult').classList.remove('hidden');
+ $('quizProgress').style.width='100%';
+ const percent=quizCorrect*10;
+ $('finalScore').textContent=fa(quizCorrect)+' از ۱۰';
+ $('finalPercent').textContent='درصد پاسخ‌های صحیح: '+fa(percent)+'٪';
+ $('resultCorrect').textContent=fa(quizCorrect);
+ $('resultWrong').textContent=fa(10-quizCorrect);
+ $('resultPercent').textContent=fa(percent)+'٪';
+ $('finalMessage').textContent=
+  percent===100?'فوق‌العاده! به نام‌گذاری ترکیبات یونی مسلط شده‌ای.':
+  percent>=80?'عالی! فقط کمی مرور بیشتر نیاز داری.':
+  percent>=60?'خوب است؛ با تمرین بیشتر پیشرفت می‌کنی.':
+  percent>=40?'هنوز فرصت یادگیری زیادی داری؛ بخش آموزش را مرور کن.':
+  'پیشنهاد می‌کنیم آموزش را دوباره از ابتدا مرور کنی.';
+ const best=Number(localStorage.getItem('ionicBest')||0);
+ if(quizCorrect>best)localStorage.setItem('ionicBest',quizCorrect);
+ localStorage.setItem('ionicQuizzes',Number(localStorage.getItem('ionicQuizzes')||0)+1);
+ $('reviewList').innerHTML=quizItems.map((q,i)=>{
+  const a=quizAnswers[i];
+  return `<div class="review-item">
+   <b>${fa(i+1)}. ${q.q}</b>
+   <p>${a.isCorrect?'🟢 پاسخ صحیح':'🔴 پاسخ نادرست'}</p>
+   <p>پاسخ تو: ${q.options[a.selected].text}</p>
+   <p>پاسخ صحیح: <strong>${q.options[a.correct].text}</strong></p>
+   <small>${q.e}</small>
+  </div>`;
+ }).join('');
+ updateStats();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ==========================================
+// ۵. ذخیره پیشرفت و بازنشانی
+// ==========================================
+function updateStats(){
+ const best=Number(localStorage.getItem('ionicBest')||0);
+ const quizzes=Number(localStorage.getItem('ionicQuizzes')||0);
+ const practice=Number(localStorage.getItem('ionicPractice')||0);
+ $('bestScore').textContent=fa(best)+' از ۱۰';
+ $('homeBest').textContent=fa(best);
+ $('homeQuizzes').textContent=fa(quizzes);
+ $('homePractice').textContent=fa(practice);
+ $('quizBest').textContent=fa(best);
+}
+function savePracticeStat(){
+ localStorage.setItem('ionicPractice',Number(localStorage.getItem('ionicPractice')||0)+1);
+}
+const originalCheck=checkPractice;
+checkPractice=function(){
+ const before=pDone;
+ originalCheck();
+ if(pDone>before)savePracticeStat();
+ updateStats();
+};
+
+// امکان بازنشانی اطلاعات
+function resetAll(){
+ if(!confirm('آیا مطمئنی که می‌خواهی بهترین نمره، تعداد آزمون‌ها و آمار تمرین‌ها پاک شود؟'))return;
+ ['ionicBest','ionicQuizzes','ionicPractice'].forEach(k=>localStorage.removeItem(k));
+ updateStats();
+ alert('اطلاعات پیشرفت بازنشانی شد.');
+}
+const resetButton=document.createElement('button');
+resetButton.className='btn red small';
+resetButton.textContent='↺ بازنشانی پیشرفت و امتیازها';
+resetButton.onclick=resetAll;
+document.querySelector('.footer').before(resetButton);
+resetButton.style.display='block';
+resetButton.style.margin='0 auto 15px';
+
+// اجرای اولیه
+updateStats();
+</script>
+</body>
+</html>
